@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEMA:LIVET – Veien videre</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+  :root {
+    --teal: #2D7D7D;
+    --teal-light: #4AADAD;
+    --teal-dark: #1A5555;
+    --cream: #F5F1EB;
+    --charcoal: #1C2B2B;
+    --grey: #6B8080;
+    --yellow: #F0C040;
+    --green: #3DA066;
+    --orange: #D96B38;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; min-height: 100vh; overflow-x: hidden; background: var(--cream); color: var(--charcoal); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; }
+
+  h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+
+  .label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .lt { color: var(--teal); }
+  .ll { color: var(--teal-light); }
+  .lw { color: rgba(255,255,255,0.45); }
+
+  /* HEADER */
+  .header { background: var(--charcoal); padding: 40px 48px 36px; }
+  .header-top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .pill { background: var(--teal); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; white-space: nowrap; }
+  .meta { color: var(--grey); font-size: 12px; }
+  .header h1 { font-size: clamp(28px, 5vw, 38px); color: #fff; margin-bottom: 6px; }
+  .header h1 em { color: var(--teal-light); font-style: italic; }
+  .byline { color: var(--grey); font-size: 13px; margin-top: 6px; }
+
+  /* MAIN */
+  .main { padding: 36px 48px; }
+
+  /* BOXES */
+  .box { border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; width: 100%; }
+  .box-dark { background: var(--charcoal); color: #fff; }
+  .box-teal { background: var(--teal); color: #fff; }
+  .box h2 { font-size: 20px; color: #fff; margin-bottom: 10px; }
+  .box-dark p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+  .box-teal p { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.65; }
+  .box p + p { margin-top: 8px; }
+
+  /* SEC */
+  .sec { margin-bottom: 14px; }
+  .sec h2 { font-size: 20px; }
+
+  /* STATUS */
+  .status-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .status-box { background: var(--white); border-radius: 12px; padding: 22px 24px; border: 1px solid rgba(0,0,0,0.07); min-width: 0; }
+  .status-box h3 { font-size: 15px; margin-bottom: 10px; }
+  .slist { list-style: none; }
+  .slist li { font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; gap: 8px; }
+  .slist li:last-child { border-bottom: none; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dg { background: var(--green); }
+  .dgy { background: #bbb; }
+  .dy { background: var(--yellow); }
+
+  /* FORMAT SECTION */
+  .format-intro { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px; max-width: 720px; }
+
+  /* FORMAT GRID */
+  .format-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+
+  .fc {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 16px;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-top: 3px solid var(--teal-light);
+    min-width: 0;
+  }
+
+  .fc.film { border-top-color: var(--teal); }
+  .fc.tool { border-top-color: var(--yellow); }
+  .fc.game { border-top-color: var(--orange); }
+
+  .fc-icon { font-size: 20px; margin-bottom: 8px; }
+  .fc h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .fc p { font-size: 12px; color: #666; line-height: 1.4; margin-bottom: 8px; }
+  .fc-examples { font-size: 11px; color: var(--teal); font-weight: 500; }
+
+  /* THEME GRID */
+  .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+
+  .tc { background: var(--white); border-radius: 10px; padding: 16px 14px; border: 1px solid rgba(0,0,0,0.07); border-left: 3px solid var(--yellow); min-width: 0; }
+  .tc.est { border-left-color: var(--teal); }
+  .tc.ready { border-left-color: var(--green); }
+
+  .tc-icon { font-size: 18px; margin-bottom: 6px; }
+  .tc h4 { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .tc p { font-size: 11px; color: #666; line-height: 1.4; margin-bottom: 6px; }
+
+  .tb { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 2px 7px; border-radius: 8px; }
+  .tb-live { background: #E3F0F0; color: var(--teal-dark); }
+  .tb-wip { background: #FEF5D4; color: #7A5E00; }
+  .tb-new { background: #F0EBE3; color: #666; }
+  .tb-ready { background: #E8F5EE; color: #2A6040; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: rgba(0,0,0,0.08); margin-bottom: 24px; }
+
+  /* PRIORITY CARDS */
+  .priority-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+
+  .pcard {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid rgba(0,0,0,0.07);
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .pcard-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pcard h3 { font-size: 16px; margin-bottom: 4px; }
+  .pcard-meta { font-size: 11px; color: var(--teal); font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .pcard p { font-size: 13px; color: #555; line-height: 1.55; }
+  .pcard-badge { white-space: nowrap; margin-top: 4px; }
+
+  .badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .b1 { background: #E3F4EC; color: #2A7D50; }
+  .b2 { background: #FEF9E3; color: #9A7200; }
+  .b3 { background: #FDECEA; color: #C0392B; }
+  .b4 { background: #EEF6FF; color: #2456A4; }
+
+  /* FUNDING TABLE */
+  .ftable { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); margin-bottom: 24px; width: 100%; }
+
+  .frow { display: grid; grid-template-columns: 160px 120px 1fr 90px 95px; gap: 10px; padding: 13px 20px; align-items: start; border-bottom: 1px solid rgba(0,0,0,0.05); min-width: 0; }
+  .frow:last-child { border-bottom: none; }
+  .frow.fhead { background: var(--charcoal); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); padding: 10px 20px; }
+
+  .fname { font-weight: 600; font-size: 13px; }
+  .ftema { font-size: 12px; color: var(--teal); font-weight: 500; }
+  .fnote { font-size: 12px; color: #555; line-height: 1.45; }
+  .ffrist { font-size: 12px; font-weight: 500; }
+
+  /* DECISIONS */
+  .decisions { background: var(--teal-dark); border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; color: #fff; }
+  .decisions h2 { font-size: 20px; color: #fff; margin-bottom: 20px; }
+  .dec { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+  .dec:last-child { margin-bottom: 0; }
+  .dec-n { background: var(--teal-light); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+  .dec h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .dec p { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+  .tl-col { background: var(--white); border-radius: 10px; padding: 16px; border: 1px solid rgba(0,0,0,0.07); }
+  .tl-month { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  .tl-item { font-size: 12px; color: #555; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.4; }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-item strong { color: var(--charcoal); }
+
+  /* FOOTER */
+  .footer { background: var(--charcoal); color: #fff; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .footer strong { font-size: 13px; display: block; margin-bottom: 2px; }
+  .footer p { font-size: 12px; opacity: 0.45; }
+
+  @media (max-width: 700px) {
+    .main { padding: 28px 20px; }
+    .header { padding: 32px 20px 28px; }
+    .footer { padding: 18px 20px; }
+    .status-row { grid-template-columns: 1fr; }
+    .format-grid { grid-template-columns: 1fr 1fr; }
+    .theme-grid { grid-template-columns: 1fr 1fr; }
+    .pcard { grid-template-columns: 30px 1fr; }
+    .pcard-badge { grid-column: 2; }
+    .frow { grid-template-columns: 1fr 1fr; }
+    .frow.fhead { display: none; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="pill">TEMA:LIVET</span>
+    <span class="meta">Strategimøte &middot; 22. april 2026 &middot; Konfidensiell</span>
+  </div>
+  <h1>TEMA:LIVET –<br><em>veien videre</em></h1>
+  <p class="byline">Mads Conradi &middot; Tor Arne Bjerke &middot; Sherry Soholat</p>
+</div>
+
+<div class="main">
+
+  <!-- ERKJENNELSE -->
+  <div class="box box-dark">
+    <span class="label ll">Utgangspunkt</span>
+    <h2>Vi har hatt et for smalt fokus</h2>
+    <p>TEMA:LIVET er bygget rundt psykisk helse – og det har vært riktig. Men folkehelse og livsmestring er et langt bredere felt. LK20 forplikter alle skoler til å jobbe med temaer vi knapt har rørt: økonomi, kosthold, fysisk aktivitet, relasjoner, etikk og digital dannelse.</p>
+    <p>Det smale fokuset har begrenset finansieringsmulighetene og gjort oss avhengige av én finansiør. Med en bredere profil åpner det seg et helt annet landskap – der ulike aktører har sterk interesse av akkurat sine temaer, og der TEMA:LIVET kan bli plattformen alle vil samarbeide om.</p>
+  </div>
+
+  <!-- STATUS -->
+  <div class="sec">
+    <span class="label lt">Status i dag</span>
+    <h2>Hva vi faktisk har</h2>
+  </div>
+
+  <div class="status-row">
+    <div class="status-box">
+      <h3>✅ Ferdig og live</h3>
+      <ul class="slist">
+        <li><span class="dot dg"></span>Mobbing</li>
+        <li><span class="dot dg"></span>Skolevegring</li>
+        <li><span class="dot dg"></span>Spiseforstyrrelser</li>
+        <li><span class="dot dg"></span>Barn i sorg</li>
+        <li><span class="dot dg"></span>Rus</li>
+        <li><span class="dot dg"></span>ADHD</li>
+        <li><span class="dot dg"></span>Samlivsbrudd</li>
+      </ul>
+    </div>
+    <div class="status-box">
+      <h3>🔲 Under arbeid / tomme overskrifter</h3>
+      <ul class="slist">
+        <li><span class="dot dy"></span>Pubertet – ny søknad under innlevering</li>
+        <li><span class="dot dgy"></span>Angst – ett avslag, ny søknad planlagt</li>
+        <li><span class="dot dgy"></span>Søvn – produsert, ikke videre finansiert</li>
+      </ul>
+      <p style="margin-top:10px; font-size:11px; color:#999;">Vises på nettsiden uten innhold – må prioriteres.</p>
+    </div>
+  </div>
+
+  <!-- VISJON -->
+  <div class="box box-teal">
+    <span class="label lw">Ny retning</span>
+    <h2>Fra psykisk helse til nasjonal livsmestringsplattform</h2>
+    <p>Ingen andre eier dette rommet. Vi har plattformen, produksjonsapparatet og fagnettet. Ressursen er gratis og åpen – det gjør terskelen lav for partnere og finansiører å si ja. Og med en ny generasjon interaktive verktøy og spill er TEMA:LIVET noe ingen andre kan tilby skolen.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FORMAT-BREDDE -->
+  <div class="sec">
+    <span class="label lt">Formatutvikling</span>
+    <h2>Vi er ikke lenger bare film</h2>
+  </div>
+
+  <p class="format-intro">Vi har utviklet en ny generasjon interaktive ressurser som gjør TEMA:LIVET til noe langt mer enn et filmbibliotek. Disse kan vises frem som proof of concept i søknader og partnerdialoger.</p>
+
+  <div class="format-grid">
+    <div class="fc film">
+      <div class="fc-icon">🎬</div>
+      <h4>Kortfilm + undervisning</h4>
+      <p>Kjerneformatet. Drama som åpner for samtale og refleksjon i klasserommet.</p>
+      <div class="fc-examples">Alle 7 live-moduler</div>
+    </div>
+    <div class="fc tool">
+      <div class="fc-icon">🧮</div>
+      <h4>Interaktive verktøy</h4>
+      <p>Kalkulatorer og planleggingsverktøy elevene bruker selv – ikke bare ser på.</p>
+      <div class="fc-examples">Sparekalkulator · Budsjettverktøy · Geometriverktøy</div>
+    </div>
+    <div class="fc game">
+      <div class="fc-icon">🎮</div>
+      <h4>Spill og rollespill</h4>
+      <p>Scenariobaserte spill der elevene tar valg og ser konsekvenser – ingen fasit.</p>
+      <div class="fc-examples">STAND (mobbing) · Etikk-spill · Reiserollespill</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">🤝</div>
+      <h4>Relasjonskompetanse</h4>
+      <p>Interaktive moduler om sosiale ferdigheter, lytting og å hjelpe andre.</p>
+      <div class="fc-examples">Å være venn · Psykisk førstehjelp</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">📋</div>
+      <h4>Lærerveiledning</h4>
+      <p>Ferdig, trygt og anvendbart – læreren trenger ingen spesialkompetanse.</p>
+      <div class="fc-examples">Alle moduler</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">🎙️</div>
+      <h4>Ekspertintervjuer</h4>
+      <p>Faglig forankring som gir lærere trygghet og elever perspektiv.</p>
+      <div class="fc-examples">Alle moduler</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TEMALANDSKAP -->
+  <div class="sec">
+    <span class="label lt">Innholdslandskap</span>
+    <h2>Hva vi har – og hva vi kan bygge</h2>
+  </div>
+
+  <div class="theme-grid">
+    <div class="tc est">
+      <div class="tc-icon">🧠</div>
+      <h4>Psykisk helse</h4>
+      <p>Angst, stress, prestasjonspress, ensomhet</p>
+      <span class="tb tb-live">Etablert</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">🤝</div>
+      <h4>Å være venn</h4>
+      <p>Aktiv lytting, hjelperrollen, grenser i vennskap</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">🎭</div>
+      <h4>STAND – mobbing</h4>
+      <p>Rollespill der elevene tar valg i mobbescenarier</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">⚖️</div>
+      <h4>Etikk-spill</h4>
+      <p>Ekte dilemmaer – verdivalg uten fasit</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">✈️</div>
+      <h4>Reiserollespill</h4>
+      <p>Planlegging, økonomi og beslutninger underveis</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">💰</div>
+      <h4>Sparekalkulator</h4>
+      <p>Rentes rente visualisert dramatisk og enkelt</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc ready">
+      <div class="tc-icon">📊</div>
+      <h4>Budsjettverktøy</h4>
+      <p>Månedlig økonomi med live analyse og tips</p>
+      <span class="tb tb-ready">Klar prototype</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">💪</div>
+      <h4>Trening &amp; hjernen</h4>
+      <p>Fysisk aktivitet og konsentrasjon, humør og læring</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">💊</div>
+      <h4>Doping &amp; kroppspress</h4>
+      <p>Prestasjonspress i og utenfor idretten</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">🥗</div>
+      <h4>Kosthold &amp; energi</h4>
+      <p>Hva kroppen trenger – uten pekefinger</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">🎯</div>
+      <h4>Ta styring i eget liv</h4>
+      <p>Kognitiv psykoedukasjon for ungdom</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">📱</div>
+      <h4>Digital dannelse</h4>
+      <p>Algoritmene, sosiale medier og personvern</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+    <div class="tc est">
+      <div class="tc-icon">🌱</div>
+      <h4>Pubertet</h4>
+      <p>Kropp, følelser og grenser</p>
+      <span class="tb tb-wip">Søknad sendt</span>
+    </div>
+    <div class="tc est">
+      <div class="tc-icon">😰</div>
+      <h4>Angst</h4>
+      <p>Sosial angst og mestringsverktøy</p>
+      <span class="tb tb-wip">Ett avslag</span>
+    </div>
+    <div class="tc est">
+      <div class="tc-icon">💤</div>
+      <h4>Søvn</h4>
+      <p>Søvnbehov, skjermbruk og restitusjon</p>
+      <span class="tb tb-wip">Produsert</span>
+    </div>
+    <div class="tc">
+      <div class="tc-icon">🛒</div>
+      <h4>Smart forbruk</h4>
+      <p>Reklame, forbruksfeller og gjeld</p>
+      <span class="tb tb-new">Nytt</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PRIORITERTE MODULER -->
+  <div class="sec">
+    <span class="label lt">Prioritering</span>
+    <h2>De fem sterkeste kandidatene</h2>
+  </div>
+
+  <div class="priority-list">
+
+    <div class="pcard">
+      <div class="pcard-num">1</div>
+      <div>
+        <div class="pcard-meta">Trening &amp; hjernen · Gjensidigestiftelsen</div>
+        <h3>Trening og hjernen</h3>
+        <p>Positivt vinklet, sterk forskning, bredt publikum. Standard TEMA:LIVET-format: én film, to ekspertintervjuer, lærerveiledning. Ingen konkurrenter i dette formatet for skolen. Lavest risiko av alle kandidatene.</p>
+      </div>
+      <div class="pcard-badge"><span class="badge b1">Frist 1. sept.</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-num">2</div>
+      <div>
+        <div class="pcard-meta">Psykisk helse · Dam Helse</div>
+        <h3>Angst</h3>
+        <p>Tom overskrift på nettsiden. Ett avslag – virkningslogikken er nå på plass. Pilotskole, faggruppe og mal klar. Sosial angst som inngang gir skarpest effektbeskrivelse. Løpende søknadsbehandling – kan sendes når som helst.</p>
+      </div>
+      <div class="pcard-badge"><span class="badge b1">Løpende</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-num">3</div>
+      <div>
+        <div class="pcard-meta">Økonomi · Sparebankstiftelsen DNB</div>
+        <h3>Sparing &amp; smart forbruk</h3>
+        <p>To moduler med én finansiør. Sparebankstiftelsen peker direkte mot disse temaene. Prototyper på sparekalkulator og budsjettverktøy kan vises frem i søknaden som proof of concept – unikt fortrinn.</p>
+      </div>
+      <div class="pcard-badge"><span class="badge b1">Frist 1. sept.</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-num">4</div>
+      <div>
+        <div class="pcard-meta">Partnerskap · Antidoping Norge</div>
+        <h3>Doping &amp; kroppspress</h3>
+        <p>Ikke en søknad – en direktekontakt. Antidoping Norge har egne midler og et klart skolemandat gjennom Ren Skole-programmet. En e-post med presentasjon av TEMA:LIVET er nok til å åpne dialogen. Ingen konkurranse om søknadspotter.</p>
+      </div>
+      <div class="pcard-badge"><span class="badge b2">Dialog nå</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-num">5</div>
+      <div>
+        <div class="pcard-meta">Relasjoner · Gjensidigestiftelsen / Dam</div>
+        <h3>Å være venn &amp; psykisk førstehjelp</h3>
+        <p>Ingen andre gjør dette for skolen. Prototype er ferdig og kan vises frem. STAND-rollespillet og Å-være-venn-modulen kan pakkes som én søknad om relasjonskompetanse. Direkte i kjernen av hva TEMA:LIVET allerede gjør.</p>
+      </div>
+      <div class="pcard-badge"><span class="badge b2">Frist 1. sept.</span></div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FINANSIERING -->
+  <div class="sec">
+    <span class="label lt">Finansieringsstrategi</span>
+    <h2>Hvem søker vi – og når</h2>
+  </div>
+
+  <div class="ftable">
+    <div class="frow fhead">
+      <div>Finansiør</div>
+      <div>Tema</div>
+      <div>Begrunnelse</div>
+      <div>Frist</div>
+      <div>Prioritet</div>
+    </div>
+    <div class="frow">
+      <div class="fname">Dam Helse</div>
+      <div class="ftema">Angst / Pubertet</div>
+      <div class="fnote">Løpende, svar innen 45 dager. Primær kanal for psykisk helse. Virkningslogikken er nå på plass.</div>
+      <div class="ffrist">Løpende</div>
+      <div><span class="badge b1">Nå</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Gjensidigestiftelsen</div>
+      <div class="ftema">Trening, relasjoner</div>
+      <div class="fnote">Åpner juni 2026. Støtter trygghet og helse for barn og unge. To søknader mulig – trening og vennskap/relasjoner.</div>
+      <div class="ffrist">1. sept. 2026</div>
+      <div><span class="badge b2">Forbered</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Sparebankstiftelsen DNB</div>
+      <div class="ftema">Sparing, forbruk</div>
+      <div class="fnote">Frister 1. april, 1. sept., 1. des. Økonomi passer perfekt til navn og mandat. Prototyper kan vedlegges.</div>
+      <div class="ffrist">1. sept. 2026</div>
+      <div><span class="badge b2">Forbered</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Antidoping Norge</div>
+      <div class="ftema">Doping, kroppspress</div>
+      <div class="fnote">Direktekontakt – ikke søknad. Har egne midler og skoleprogrammer. Leter etter ressurser.</div>
+      <div class="ffrist">Dialog nå</div>
+      <div><span class="badge b2">Kontakt</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Forbrukerrådet</div>
+      <div class="ftema">Smart forbruk</div>
+      <div class="fnote">Har egne skoleprogrammer. Partnerskap og medfinansiering mer aktuelt enn formell søknad.</div>
+      <div class="ffrist">Dialog nå</div>
+      <div><span class="badge b2">Kontakt</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Helsedirektoratet</div>
+      <div class="ftema">Kosthold, aktivitet</div>
+      <div class="fnote">Tilskudd til folkehelse. Krever forankring i nasjonale folkehelsestrategier. Søknadsfrist typisk desember.</div>
+      <div class="ffrist">Des. 2026</div>
+      <div><span class="badge b3">Høst 2026</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">Medietilsynet</div>
+      <div class="ftema">Digital dannelse</div>
+      <div class="fnote">Har skoleopplegg og midler til mediekunnskap. Samarbeid mer aktuelt enn ren søknad.</div>
+      <div class="ffrist">Dialog</div>
+      <div><span class="badge b3">Utforsk</span></div>
+    </div>
+    <div class="frow">
+      <div class="fname">EU / Erasmus+</div>
+      <div class="ftema">Bredt</div>
+      <div class="fnote">Stort potensial, men krever europeiske partnere og lang prosess.</div>
+      <div class="ffrist">—</div>
+      <div><span class="badge b4">Ikke nå</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- HANDLINGSPLAN -->
+  <div class="sec">
+    <span class="label lt">Handlingsplan</span>
+    <h2>Frem til 1. september</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-col">
+      <div class="tl-month">April – Mai</div>
+      <div class="tl-item"><strong>Send</strong> pubertet-søknad til Dam</div>
+      <div class="tl-item"><strong>Kontakt</strong> Antidoping Norge og Forbrukerrådet</div>
+      <div class="tl-item"><strong>Forbered</strong> angst-søknad til Dam</div>
+      <div class="tl-item"><strong>Vis frem</strong> prototyper internt</div>
+    </div>
+    <div class="tl-col">
+      <div class="tl-month">Juni</div>
+      <div class="tl-item"><strong>Send</strong> angst-søknad til Dam</div>
+      <div class="tl-item"><strong>Start</strong> Gjensidige-søknad (trening)</div>
+      <div class="tl-item"><strong>Dialog</strong> med Sparebankstiftelsen</div>
+      <div class="tl-item"><strong>Fullfør</strong> Lærern i lomma-lansering</div>
+    </div>
+    <div class="tl-col">
+      <div class="tl-month">Juli – August</div>
+      <div class="tl-item"><strong>Skriv</strong> Gjensidige-søknad ferdig</div>
+      <div class="tl-item"><strong>Skriv</strong> Sparebankstiftelsen-søknad</div>
+      <div class="tl-item"><strong>Legg ved</strong> prototyper som vedlegg</div>
+    </div>
+    <div class="tl-col">
+      <div class="tl-month">1. September</div>
+      <div class="tl-item"><strong>Lever</strong> Gjensidigestiftelsen</div>
+      <div class="tl-item"><strong>Lever</strong> Sparebankstiftelsen DNB</div>
+      <div class="tl-item">To søknader levert same dag</div>
+    </div>
+  </div>
+
+  <!-- DECISIONS -->
+  <div class="decisions">
+    <span class="label ll">Dagens agenda</span>
+    <h2>Tre beslutninger som må tas</h2>
+    <div class="dec">
+      <div class="dec-n">1</div>
+      <div>
+        <h4>Bestemmer vi oss for den større ambisjonen?</h4>
+        <p>Skal TEMA:LIVET reposisjoneres som nasjonal livsmestringsplattform – ikke bare psykisk helse? Dette legges til grunn for alle søknader, all kommunikasjon og alle partnerskap fremover.</p>
+      </div>
+    </div>
+    <div class="dec">
+      <div class="dec-n">2</div>
+      <div>
+        <h4>Hvem kontakter vi denne uken?</h4>
+        <p>Antidoping Norge og Forbrukerrådet er lavterskel – de leter etter skoleressurser og TEMA:LIVET er gratis. En kort e-post med prototyper vedlagt kan åpne for samarbeid og medfinansiering uten konkurranse.</p>
+      </div>
+    </div>
+    <div class="dec">
+      <div class="dec-n">3</div>
+      <div>
+        <h4>Hvilken modul starter produksjonen på nå?</h4>
+        <p>Trening og hjernen er lavest risiko og best posisjonert for september-fristen. Angst er nærmest ferdig forberedt. Velg én og start denne måneden.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>
+    <strong>TEMA:LIVET – Fagfilmforlaget AS</strong>
+    <p>Konfidensiell &middot; 22. april 2026</p>
+  </div>
+  <div style="text-align:right;">
+    <p>Mads &middot; Tor Arne &middot; Sherry</p>
+  </div>
+</div>
+
+</body>
+</html>
